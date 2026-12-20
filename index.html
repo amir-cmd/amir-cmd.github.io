@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohamed Amir Berrachedi — Électronique &amp; systèmes embarqués</title>
+<meta name="description" content="Portfolio de Mohamed Amir Berrachedi, recherche d'alternance en électronique et systèmes embarqués à Brest : projets ESP32, Arduino, RFID, caméra connectée.">
+<meta name="author" content="Mohamed Amir Berrachedi">
+<style>
+:root{
+  --bg:#050b1a; --bg2:#081631; --card:#0b1e42; --card2:#0e2653;
+  --blue:#1e7bff; --cyan:#22d3ee; --text:#eaf2ff; --muted:#a9bde0;
+  --border:rgba(80,150,255,.28); --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background:
+    radial-gradient(900px 500px at 85% -5%,rgba(30,123,255,.35),transparent 60%),
+    radial-gradient(700px 420px at -10% 30%,rgba(34,211,238,.18),transparent 60%),
+    linear-gradient(180deg,var(--bg),var(--bg2) 55%,var(--bg));
+  color:var(--text); line-height:1.6; overflow-x:hidden;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{padding:64px 0 40px}
+.badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);
+  background:rgba(30,123,255,.12);color:#bcd7ff;border-radius:999px;
+  padding:6px 14px;font-size:.85rem;font-weight:600}
+.dot{width:9px;height:9px;border-radius:50%;background:#2ee6a8;box-shadow:0 0 10px #2ee6a8}
+h1{font-size:clamp(2.1rem,7vw,3.6rem);line-height:1.08;margin:20px 0 10px;letter-spacing:-.02em}
+h1 .accent{color:var(--cyan)}
+.subtitle{font-size:clamp(1.15rem,3.5vw,1.5rem);font-weight:700;color:#cfe4ff}
+.lead{color:var(--muted);max-width:720px;margin-top:16px;font-size:1.05rem}
+.lead strong{color:var(--text)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-block;padding:12px 22px;border-radius:12px;font-weight:700;
+  text-decoration:none;font-size:.98rem;max-width:100%;overflow-wrap:anywhere;text-align:center}
+.btn-primary{background:linear-gradient(90deg,var(--blue),var(--cyan));color:#04122e}
+.btn-ghost{border:1px solid var(--border);color:var(--text);background:rgba(255,255,255,.03)}
+section{padding:44px 0 8px}
+h2{font-size:clamp(1.5rem,4.5vw,2rem);margin-bottom:8px;letter-spacing:-.01em}
+h2::after{content:"";display:block;width:64px;height:4px;border-radius:2px;margin-top:10px;
+  background:linear-gradient(90deg,var(--blue),var(--cyan))}
+.section-intro{color:var(--muted);max-width:700px;margin:14px 0 26px}
+.grid{display:grid;grid-template-columns:1fr;gap:22px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--border);
+  border-radius:var(--radius);overflow:hidden}
+.photos{display:grid;grid-template-columns:1fr;gap:0}
+.photos.two{grid-template-columns:1fr 1fr}
+.photos img{width:100%;height:250px;object-fit:cover;display:block;cursor:zoom-in}
+.photos.two img{height:230px}
+.card-body{padding:20px 22px 24px}
+.card h3{font-size:1.2rem;margin-bottom:8px}
+.card p{color:var(--muted);font-size:.98rem}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tag{font-size:.78rem;font-weight:700;color:#9fd8ff;border:1px solid var(--border);
+  background:rgba(34,211,238,.08);padding:4px 10px;border-radius:999px}
+.small-grid{display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:640px){.small-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:980px){.small-grid{grid-template-columns:repeat(4,1fr)}}
+.small-grid .photos img{height:190px}
+.small-grid h3{font-size:1.02rem}
+.small-grid p{font-size:.9rem}
+.timeline{display:grid;gap:16px}
+.item{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:14px;padding:18px 20px}
+.item h3{font-size:1.05rem}
+.item .when{color:var(--cyan);font-weight:700;font-size:.88rem}
+.item p{color:var(--muted);font-size:.96rem;margin-top:4px}
+.skills{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.skill{font-weight:700;font-size:.92rem;padding:8px 16px;border-radius:10px;
+  background:rgba(30,123,255,.14);border:1px solid var(--border);color:#d6e9ff}
+footer{padding:52px 0 64px;text-align:center}
+footer h2::after{margin-left:auto;margin-right:auto}
+.contact{color:var(--muted);margin:16px auto 24px;max-width:560px}
+.copy{margin-top:40px;color:#6f86ad;font-size:.85rem}
+.lightbox{position:fixed;inset:0;background:rgba(2,6,18,.94);display:none;
+  align-items:center;justify-content:center;z-index:50;padding:18px}
+.lightbox.open{display:flex}
+.lightbox img{max-width:100%;max-height:88vh;border-radius:12px}
+.lightbox button{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--border);background:rgba(255,255,255,.08);color:#fff;font-size:1.3rem;cursor:pointer}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <span class="badge"><span class="dot"></span>Recherche d'alternance · Brest</span>
+  <h1>Mohamed Amir<br>Berrachedi<span class="accent">.</span></h1>
+  <p class="subtitle">Électronique &amp; systèmes embarqués</p>
+  <p class="lead">Je fais le <strong>pont entre le matériel et le logiciel</strong> : master en électronique des systèmes embarqués, M1 Informatique Logiciel &amp; Systèmes Embarqués à l'UBO Brest, et une expérience d'ingénieur électronique en sécurité. Voici mes réalisations, conçues, programmées et testées par mes soins.</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="#projets">Voir les projets</a>
+    <a class="btn btn-ghost" href="mailto:mohamedamirberrachedi5@gmail.com">Me contacter</a>
+  </div>
+</header>
+
+<main class="wrap">
+<section id="projets">
+  <h2>Projets phares</h2>
+  <p class="section-intro">Quatre projets complets, du montage électronique au programme embarqué, jusqu'à l'interface utilisateur.</p>
+  <div class="grid">
+
+    <article class="card">
+      <div class="photos two">
+        <img src="images/maison-connectee.jpg" alt="Montage ESP32 de la maison connectée sur breadboard" loading="lazy">
+        <img src="images/maison-connectee-application.jpg" alt="Application mobile de supervision de la maison connectée" loading="lazy">
+      </div>
+      <div class="card-body">
+        <h3>Maison connectée / sécurité IoT</h3>
+        <p>Système domotique sur ESP32 : détection de fuite de gaz, état et commande de la porte par servomoteur, variateur de lumière, le tout supervisé et contrôlé depuis une application mobile.</p>
+        <div class="tags"><span class="tag">ESP32</span><span class="tag">IoT</span><span class="tag">Capteur de gaz</span><span class="tag">Servomoteur</span><span class="tag">Application mobile</span></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="photos">
+        <img src="images/terminal-rfid.jpg" alt="Terminal de paiement RFID assemblé en boîtier" loading="lazy">
+      </div>
+      <div class="card-body">
+        <h3>Terminal de paiement RFID</h3>
+        <p>Prototype de terminal de paiement sur Arduino Uno : lecteur RFID RC522 pour la carte, clavier matriciel pour la saisie du montant, écran LCD pour l'affichage, le tout assemblé en boîtier.</p>
+        <div class="tags"><span class="tag">Arduino Uno</span><span class="tag">RFID RC522</span><span class="tag">Clavier matriciel</span><span class="tag">Écran LCD</span></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="photos two">
+        <img src="images/camera-esp32-streaming.jpg" alt="Interface de streaming vidéo de la caméra ESP32-CAM" loading="lazy">
+        <img src="images/camera-esp32-batterie.jpg" alt="Caméra ESP32-CAM autonome alimentée par batterie" loading="lazy">
+      </div>
+      <div class="card-body">
+        <h3>Caméra de surveillance ESP32-CAM</h3>
+        <p>Caméra connectée avec streaming vidéo Wi-Fi consultable sur téléphone et détection de visage. Une seconde version, autonome et alimentée par batterie, a été soudée sur plaque.</p>
+        <div class="tags"><span class="tag">ESP32-CAM</span><span class="tag">Streaming Wi-Fi</span><span class="tag">Détection de visage</span><span class="tag">Batterie</span></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="photos two">
+        <img src="images/horloge-reveil-prototype.jpg" alt="Prototype breadboard de l'horloge-réveil électronique" loading="lazy">
+        <img src="images/horloge-reveil-soudee.jpg" alt="Version soudée de l'horloge-réveil électronique" loading="lazy">
+      </div>
+      <div class="card-body">
+        <h3>Horloge-réveil électronique</h3>
+        <p>Affichage LCD de la date, de l'heure et de la température, module RTC pour garder l'heure, alarme réglable par boutons. D'abord prototypée sur breadboard, puis réalisée en version soudée sur plaque.</p>
+        <div class="tags"><span class="tag">LCD</span><span class="tag">Module RTC</span><span class="tag">Alarme</span><span class="tag">Soudure</span></div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section>
+  <h2>Autres réalisations</h2>
+  <p class="section-intro">Des montages plus ciblés, en électronique numérique, mesure et alimentation.</p>
+  <div class="small-grid">
+
+    <article class="card">
+      <div class="photos"><img src="images/additionneur-soustracteur.jpg" alt="Additionneur soustracteur sur afficheurs 7 segments" loading="lazy"></div>
+      <div class="card-body">
+        <h3>Additionneur / soustracteur</h3>
+        <p>Calcul arithmétique affiché sur afficheurs 7 segments, avec Arduino Nano et mémoire EEPROM.</p>
+        <div class="tags"><span class="tag">Arduino Nano</span><span class="tag">7 segments</span><span class="tag">EEPROM</span></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="photos"><img src="images/station-temperature-humidite.jpg" alt="Station de mesure température et humidité autonome" loading="lazy"></div>
+      <div class="card-body">
+        <h3>Station température / humidité</h3>
+        <p>Mesure et affichage de la température et de l'humidité, en version autonome alimentée par batteries 18650.</p>
+        <div class="tags"><span class="tag">Capteurs</span><span class="tag">LCD</span><span class="tag">18650</span></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="photos"><img src="images/voltmetre-numerique.jpg" alt="Voltmètre numérique avec affichage LCD" loading="lazy"></div>
+      <div class="card-body">
+        <h3>Voltmètre numérique</h3>
+        <p>Mesure de tension par entrée analogique, valeur affichée en temps réel sur écran LCD.</p>
+        <div class="tags"><span class="tag">Mesure</span><span class="tag">Analogique</span><span class="tag">LCD</span></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="photos"><img src="images/alimentation-symetrique.jpg" alt="Alimentation symétrique mesurée au multimètre" loading="lazy"></div>
+      <div class="card-body">
+        <h3>Alimentation symétrique</h3>
+        <p>Alimentation à tensions positive et négative, vérifiée au multimètre et à l'oscilloscope.</p>
+        <div class="tags"><span class="tag">Électronique analogique</span><span class="tag">Mesure</span></div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section>
+  <h2>Projet de fin d'études</h2>
+  <div class="timeline">
+    <div class="item">
+      <h3>Classification de documents par deep learning</h3>
+      <p>Classification automatique de documents et détection de plagiat, développées en Python avec TensorFlow et Keras.</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">TensorFlow</span><span class="tag">Keras</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Parcours</h2>
+  <p class="section-intro">Formation en électronique et en informatique embarquée, expérience terrain en sécurité électronique.</p>
+  <div class="timeline">
+    <div class="item">
+      <h3>M1 Informatique — Logiciel &amp; Systèmes Embarqués</h3>
+      <p class="when">UBO, Brest · en cours</p>
+      <p>Programmation embarquée, systèmes temps réel et intégration matériel-logiciel.</p>
+    </div>
+    <div class="item">
+      <h3>Master en électronique des systèmes embarqués</h3>
+      <p class="when">USTHB</p>
+      <p>Électronique, microcontrôleurs et conception de systèmes embarqués, après une licence en électronique.</p>
+    </div>
+    <div class="item">
+      <h3>Ingénieur électronique — Connect Sécurité Système</h3>
+      <p class="when">Avril – octobre 2025</p>
+      <p>Configuration, installation et maintenance de systèmes d'alarme, contrôle d'accès et vidéosurveillance ; réseaux privés, adressage IP et diagnostics ; support technique client sur site et à distance.</p>
+    </div>
+    <div class="item">
+      <h3>Support technique — Adex Technologie</h3>
+      <p class="when">Mai – juillet 2024</p>
+      <p>Résolution de problèmes techniques liés aux services cloud et support client par téléphone, email et outil de tickets.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Compétences</h2>
+  <div class="skills">
+    <span class="skill">C / C++</span>
+    <span class="skill">Python</span>
+    <span class="skill">Java</span>
+    <span class="skill">STM32</span>
+    <span class="skill">ESP32 / Arduino</span>
+    <span class="skill">Conception PCB (Sprint Layout)</span>
+    <span class="skill">HTML / CSS / JS</span>
+    <span class="skill">MATLAB</span>
+    <span class="skill">TensorFlow</span>
+    <span class="skill">Sécurité électronique</span>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <h2>Contact</h2>
+  <p class="contact">Je recherche une alternance en électronique et systèmes embarqués. N'hésitez pas à me contacter pour échanger sur mes projets.</p>
+  <div class="actions" style="justify-content:center">
+    <a class="btn btn-primary" href="mailto:mohamedamirberrachedi5@gmail.com">mohamedamirberrachedi5@gmail.com</a>
+    <a class="btn btn-ghost" href="https://www.linkedin.com/in/mohamed-amir-berrachedi" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+  <p class="copy">Mohamed Amir Berrachedi · Brest</p>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Photo agrandie">
+  <button id="lightbox-close" aria-label="Fermer">&times;</button>
+  <img id="lightbox-img" src="" alt="">
+</div>
+<script>
+(function(){
+  var box=document.getElementById('lightbox'),
+      img=document.getElementById('lightbox-img');
+  document.querySelectorAll('.photos img').forEach(function(el){
+    el.addEventListener('click',function(){
+      img.src=el.src; img.alt=el.alt; box.classList.add('open');
+    });
+  });
+  function close(){box.classList.remove('open');img.src='';}
+  box.addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+})();
+</script>
+</body>
+</html>
